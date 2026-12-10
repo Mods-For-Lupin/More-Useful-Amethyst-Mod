@@ -1,6 +1,25 @@
 {
   "replace": false,
   "values": [
-    "more_useful_amethyst:amethyst_powered_rail"
+    "more_useful_amethyst:amethyst_powered_rail",
+    "more_useful_amethyst:smooth_amethyst",
+    "more_useful_amethyst:smooth_amethyst_slab",
+    "more_useful_amethyst:smooth_amethyst_stairs",
+    "more_useful_amethyst:polished_amethyst",
+    "more_useful_amethyst:polished_amethyst_slab",
+    "more_useful_amethyst:polished_amethyst_stairs",
+    "more_useful_amethyst:polished_amethyst_wall",
+    "more_useful_amethyst:amethyst_bricks",
+    "more_useful_amethyst:amethyst_brick_slab",
+    "more_useful_amethyst:amethyst_brick_stairs",
+    "more_useful_amethyst:amethyst_brick_wall",
+    "more_useful_amethyst:cracked_amethyst_bricks",
+    "more_useful_amethyst:amethyst_tiles",
+    "more_useful_amethyst:amethyst_tile_slab",
+    "more_useful_amethyst:amethyst_tile_stairs",
+    "more_useful_amethyst:amethyst_tile_wall",
+    "more_useful_amethyst:cracked_amethyst_tiles",
+    "more_useful_amethyst:chiseled_amethyst",
+    "more_useful_amethyst:amethyst_pillar"
   ]
 }

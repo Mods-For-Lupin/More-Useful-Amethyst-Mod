@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "more_useful_amethyst:block/amethyst_pillar_top",
+    "side": "more_useful_amethyst:block/amethyst_pillar"
+  }
+}

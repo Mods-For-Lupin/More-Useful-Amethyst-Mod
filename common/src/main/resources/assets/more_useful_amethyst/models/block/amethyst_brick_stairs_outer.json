@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "more_useful_amethyst:block/amethyst_bricks",
+    "side": "more_useful_amethyst:block/amethyst_bricks",
+    "top": "more_useful_amethyst:block/amethyst_bricks"
+  }
+}

@@ -21,6 +21,7 @@ public class ModTabs {
         .displayItems((parameters, output) -> {
 
           output.accept(ModItems.AMETHYST_POWERED_RAIL);
+          ModItems.BUILDING_BLOCK_ITEMS.forEach(output::accept);
         })
         .build();
 

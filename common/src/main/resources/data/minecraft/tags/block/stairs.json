@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "more_useful_amethyst:smooth_amethyst_stairs",
+    "more_useful_amethyst:polished_amethyst_stairs",
+    "more_useful_amethyst:amethyst_brick_stairs",
+    "more_useful_amethyst:amethyst_tile_stairs"
+  ]
+}

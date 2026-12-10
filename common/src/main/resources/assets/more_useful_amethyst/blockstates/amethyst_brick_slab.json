@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "more_useful_amethyst:block/amethyst_brick_slab"
+    },
+    "type=double": {
+      "model": "more_useful_amethyst:block/amethyst_bricks"
+    },
+    "type=top": {
+      "model": "more_useful_amethyst:block/amethyst_brick_slab_top"
+    }
+  }
+}
