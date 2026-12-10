@@ -2,16 +2,17 @@ package io.github.jason13official.more_useful_amethyst.impl.common.registry;
 
 import io.github.jason13official.more_useful_amethyst.MoreUsefulAmethyst;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystPoweredRailBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystPillarBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystSlabBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystStairBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystWallBlock;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.AmethystBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
@@ -52,30 +53,30 @@ public class ModBlocks {
     AMETHYST_POWERED_RAIL = new AmethystPoweredRailBlock(BlockBehaviour.Properties.of().noCollission().strength(0.7F).sound(SoundType.AMETHYST));
     consumer.accept(AMETHYST_POWERED_RAIL, MoreUsefulAmethyst.identifier("amethyst_powered_rail"));
 
-    // same properties as vanilla amethyst_block; families mirror vanilla deepslate (legacy copies, walls force solid)
-    SMOOTH_AMETHYST = building(consumer, "smooth_amethyst", new Block(amethyst()));
+    // same properties (and projectile chime) as vanilla amethyst_block; families mirror vanilla deepslate (legacy copies, walls force solid)
+    SMOOTH_AMETHYST = building(consumer, "smooth_amethyst", new AmethystBlock(amethyst()));
     SMOOTH_AMETHYST_STAIRS = building(consumer, "smooth_amethyst_stairs", stairs(SMOOTH_AMETHYST));
-    SMOOTH_AMETHYST_SLAB = building(consumer, "smooth_amethyst_slab", new SlabBlock(Properties.ofLegacyCopy(SMOOTH_AMETHYST)));
+    SMOOTH_AMETHYST_SLAB = building(consumer, "smooth_amethyst_slab", new AmethystSlabBlock(Properties.ofLegacyCopy(SMOOTH_AMETHYST)));
 
-    POLISHED_AMETHYST = building(consumer, "polished_amethyst", new Block(amethyst()));
+    POLISHED_AMETHYST = building(consumer, "polished_amethyst", new AmethystBlock(amethyst()));
     POLISHED_AMETHYST_STAIRS = building(consumer, "polished_amethyst_stairs", stairs(POLISHED_AMETHYST));
-    POLISHED_AMETHYST_SLAB = building(consumer, "polished_amethyst_slab", new SlabBlock(Properties.ofLegacyCopy(POLISHED_AMETHYST)));
-    POLISHED_AMETHYST_WALL = building(consumer, "polished_amethyst_wall", new WallBlock(Properties.ofLegacyCopy(POLISHED_AMETHYST).forceSolidOn()));
+    POLISHED_AMETHYST_SLAB = building(consumer, "polished_amethyst_slab", new AmethystSlabBlock(Properties.ofLegacyCopy(POLISHED_AMETHYST)));
+    POLISHED_AMETHYST_WALL = building(consumer, "polished_amethyst_wall", new AmethystWallBlock(Properties.ofLegacyCopy(POLISHED_AMETHYST).forceSolidOn()));
 
-    AMETHYST_BRICKS = building(consumer, "amethyst_bricks", new Block(amethyst()));
+    AMETHYST_BRICKS = building(consumer, "amethyst_bricks", new AmethystBlock(amethyst()));
     AMETHYST_BRICK_STAIRS = building(consumer, "amethyst_brick_stairs", stairs(AMETHYST_BRICKS));
-    AMETHYST_BRICK_SLAB = building(consumer, "amethyst_brick_slab", new SlabBlock(Properties.ofLegacyCopy(AMETHYST_BRICKS)));
-    AMETHYST_BRICK_WALL = building(consumer, "amethyst_brick_wall", new WallBlock(Properties.ofLegacyCopy(AMETHYST_BRICKS).forceSolidOn()));
-    CRACKED_AMETHYST_BRICKS = building(consumer, "cracked_amethyst_bricks", new Block(Properties.ofLegacyCopy(AMETHYST_BRICKS)));
+    AMETHYST_BRICK_SLAB = building(consumer, "amethyst_brick_slab", new AmethystSlabBlock(Properties.ofLegacyCopy(AMETHYST_BRICKS)));
+    AMETHYST_BRICK_WALL = building(consumer, "amethyst_brick_wall", new AmethystWallBlock(Properties.ofLegacyCopy(AMETHYST_BRICKS).forceSolidOn()));
+    CRACKED_AMETHYST_BRICKS = building(consumer, "cracked_amethyst_bricks", new AmethystBlock(Properties.ofLegacyCopy(AMETHYST_BRICKS)));
 
-    AMETHYST_TILES = building(consumer, "amethyst_tiles", new Block(amethyst()));
+    AMETHYST_TILES = building(consumer, "amethyst_tiles", new AmethystBlock(amethyst()));
     AMETHYST_TILE_STAIRS = building(consumer, "amethyst_tile_stairs", stairs(AMETHYST_TILES));
-    AMETHYST_TILE_SLAB = building(consumer, "amethyst_tile_slab", new SlabBlock(Properties.ofLegacyCopy(AMETHYST_TILES)));
-    AMETHYST_TILE_WALL = building(consumer, "amethyst_tile_wall", new WallBlock(Properties.ofLegacyCopy(AMETHYST_TILES).forceSolidOn()));
-    CRACKED_AMETHYST_TILES = building(consumer, "cracked_amethyst_tiles", new Block(Properties.ofLegacyCopy(AMETHYST_TILES)));
+    AMETHYST_TILE_SLAB = building(consumer, "amethyst_tile_slab", new AmethystSlabBlock(Properties.ofLegacyCopy(AMETHYST_TILES)));
+    AMETHYST_TILE_WALL = building(consumer, "amethyst_tile_wall", new AmethystWallBlock(Properties.ofLegacyCopy(AMETHYST_TILES).forceSolidOn()));
+    CRACKED_AMETHYST_TILES = building(consumer, "cracked_amethyst_tiles", new AmethystBlock(Properties.ofLegacyCopy(AMETHYST_TILES)));
 
-    CHISELED_AMETHYST = building(consumer, "chiseled_amethyst", new Block(amethyst()));
-    AMETHYST_PILLAR = building(consumer, "amethyst_pillar", new RotatedPillarBlock(amethyst()));
+    CHISELED_AMETHYST = building(consumer, "chiseled_amethyst", new AmethystBlock(amethyst()));
+    AMETHYST_PILLAR = building(consumer, "amethyst_pillar", new AmethystPillarBlock(amethyst()));
   }
 
   /// vanilla `amethyst_block` properties

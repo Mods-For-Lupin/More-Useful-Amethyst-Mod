@@ -2,6 +2,6 @@
   "render_type": "minecraft:cutout",
   "parent": "minecraft:block/template_rail_raised_ne",
   "textures": {
-    "rail": "minecraft:block/powered_rail"
+    "rail": "more_useful_amethyst:block/amethyst_powered_rail"
   }
 }

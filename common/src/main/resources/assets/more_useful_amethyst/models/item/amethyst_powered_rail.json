@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:block/powered_rail"
+    "layer0": "more_useful_amethyst:block/amethyst_powered_rail"
   }
 }
