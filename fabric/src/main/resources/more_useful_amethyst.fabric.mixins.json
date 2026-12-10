@@ -4,7 +4,9 @@
   "package": "io.github.jason13official.more_useful_amethyst.mixin",
   "refmap": "${mod_id}.refmap.json",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [],
+  "mixins": [
+    "FabricAbstractMinecartMixin"
+  ],
   "client": [
     "FabricTitleScreenMixin"
   ],
