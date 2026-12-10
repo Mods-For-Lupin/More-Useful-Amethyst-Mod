@@ -18,8 +18,7 @@ public abstract class AbstractMinecartMixin {
   @Inject(method = "moveAlongTrack", at = @At("TAIL"))
   private void more_useful_amethyst$amethystRailBoost(BlockPos pos, BlockState state, CallbackInfo ci) {
 
-
-    if (!(state.getBlock() instanceof AmethystPoweredRailBlock) && !(state.getValue(PoweredRailBlock.POWERED))) {
+    if (!(state.getBlock() instanceof AmethystPoweredRailBlock) || !state.getValue(PoweredRailBlock.POWERED)) {
 
       return;
     }

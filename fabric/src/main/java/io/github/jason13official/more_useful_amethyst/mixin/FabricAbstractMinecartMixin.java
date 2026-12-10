@@ -30,7 +30,7 @@ public abstract class FabricAbstractMinecartMixin {
 
     more_useful_amethyst$onAmethystRail = state.getBlock() instanceof AmethystPoweredRailBlock;
 
-    if (!more_useful_amethyst$onAmethystRail && state.getValue(PoweredRailBlock.POWERED)) {
+    if (!more_useful_amethyst$onAmethystRail || state.getValue(PoweredRailBlock.POWERED)) {
 
       return;
     }
@@ -61,7 +61,11 @@ public abstract class FabricAbstractMinecartMixin {
   @Inject(method = "moveAlongTrack", at = @At("TAIL"))
   private void more_useful_amethyst$moveAlongTrackTail(BlockPos pos, BlockState state, CallbackInfo ci) {
 
-    if (!more_useful_amethyst$onAmethystRail && !state.getValue(PoweredRailBlock.POWERED)) {
+    // clear the flag before any early return, so getMaxSpeed outside moveAlongTrack stays vanilla
+    boolean onAmethystRail = more_useful_amethyst$onAmethystRail;
+    more_useful_amethyst$onAmethystRail = false;
+
+    if (!onAmethystRail || !state.getValue(PoweredRailBlock.POWERED)) {
 
       return;
     }
@@ -71,10 +75,9 @@ public abstract class FabricAbstractMinecartMixin {
     Vec3 motion = self.getDeltaMovement();
     double speed = motion.horizontalDistance();
 
-    if (speed <= 0.01) {
+    if (speed > 0.01) {
 
       self.setDeltaMovement(motion.add(motion.x / speed * 0.06, 0.0, motion.z / speed * 0.06));
-      more_useful_amethyst$onAmethystRail = false;
       return;
     }
 
@@ -101,8 +104,6 @@ public abstract class FabricAbstractMinecartMixin {
     }
 
     self.setDeltaMovement(x, motion.y, z);
-
-    more_useful_amethyst$onAmethystRail = false;
   }
 
   @Inject(method = "getMaxSpeed", at = @At("RETURN"), cancellable = true)
