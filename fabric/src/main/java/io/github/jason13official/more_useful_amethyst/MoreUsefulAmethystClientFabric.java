@@ -13,5 +13,6 @@ public class MoreUsefulAmethystClientFabric implements ClientModInitializer {
     MoreUsefulAmethystClient.init();
 
     BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.AMETHYST_POWERED_RAIL, RenderType.cutout());
+    BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.CRYSTAL_LANTERN, RenderType.cutout());
   }
 }

@@ -1,5 +1,6 @@
 {
   "itemGroup.moreUsefulAmethyst": "More Useful Amethyst",
+  
   "block.more_useful_amethyst.amethyst_powered_rail": "Amethyst Powered Rail",
   "item.more_useful_amethyst.amethyst_powered_rail": "Amethyst Powered Rail",
   "block.more_useful_amethyst.smooth_amethyst": "Smooth Amethyst",
@@ -39,5 +40,9 @@
   "block.more_useful_amethyst.chiseled_amethyst": "Chiseled Amethyst",
   "item.more_useful_amethyst.chiseled_amethyst": "Chiseled Amethyst",
   "block.more_useful_amethyst.amethyst_pillar": "Amethyst Pillar",
-  "item.more_useful_amethyst.amethyst_pillar": "Amethyst Pillar"
+  "item.more_useful_amethyst.amethyst_pillar": "Amethyst Pillar",
+  "block.more_useful_amethyst.amethyst_lamp": "Amethyst Lamp",
+  "item.more_useful_amethyst.amethyst_lamp": "Amethyst Lamp",
+  "block.more_useful_amethyst.crystal_lantern": "Crystal Lantern",
+  "item.more_useful_amethyst.crystal_lantern": "Crystal Lantern"
 }

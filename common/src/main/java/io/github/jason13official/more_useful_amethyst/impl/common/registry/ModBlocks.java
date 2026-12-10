@@ -2,6 +2,7 @@ package io.github.jason13official.more_useful_amethyst.impl.common.registry;
 
 import io.github.jason13official.more_useful_amethyst.MoreUsefulAmethyst;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystPoweredRailBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystLampBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystPillarBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystSlabBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystStairBlock;
@@ -12,6 +13,8 @@ import java.util.function.BiConsumer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.AmethystBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -19,7 +22,7 @@ import net.minecraft.world.level.material.MapColor;
 
 public class ModBlocks {
 
-  /// building blocks that get a plain `BlockItem`, in creative tab order
+  /// blocks that get a plain `BlockItem`, in creative tab order
   public static final Map<ResourceLocation, Block> BUILDING_BLOCKS = new LinkedHashMap<>();
 
   public static Block AMETHYST_POWERED_RAIL;
@@ -44,6 +47,9 @@ public class ModBlocks {
   public static Block AMETHYST_TILE_SLAB;
   public static Block AMETHYST_TILE_WALL;
   public static Block CRACKED_AMETHYST_TILES;
+
+  public static Block AMETHYST_LAMP;
+  public static Block CRYSTAL_LANTERN;
 
   public static Block CHISELED_AMETHYST;
   public static Block AMETHYST_PILLAR;
@@ -77,6 +83,10 @@ public class ModBlocks {
 
     CHISELED_AMETHYST = building(consumer, "chiseled_amethyst", new AmethystBlock(amethyst()));
     AMETHYST_PILLAR = building(consumer, "amethyst_pillar", new AmethystPillarBlock(amethyst()));
+
+
+    AMETHYST_LAMP = building(consumer, "amethyst_lamp", new AmethystLampBlock(Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));
+    CRYSTAL_LANTERN = building(consumer, "crystal_lantern", new LanternBlock(Properties.ofFullCopy(Blocks.SOUL_LANTERN)));
   }
 
   /// vanilla `amethyst_block` properties

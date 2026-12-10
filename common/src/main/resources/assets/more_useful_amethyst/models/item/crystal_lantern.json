@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "more_useful_amethyst:item/crystal_lantern"
+  }
+}

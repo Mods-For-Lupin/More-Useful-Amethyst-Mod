@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "more_useful_amethyst:block/crystal_lantern"
+    },
+    "hanging=true": {
+      "model": "more_useful_amethyst:block/crystal_lantern_hanging"
+    }
+  }
+}
