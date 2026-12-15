@@ -5,7 +5,6 @@
     "amethyst": "minecraft:block/amethyst_block",
     "base": "minecraft:block/crying_obsidian",
     "chain": "minecraft:block/chain",
-    "display": "more_useful_amethyst:block/resonant_display",
     "particle": "minecraft:block/amethyst_block"
   },
   "elements": [
@@ -76,30 +75,6 @@
             14
           ],
           "texture": "#base"
-        }
-      }
-    },
-    {
-      "name": "display",
-      "from": [
-        4,
-        14,
-        6
-      ],
-      "to": [
-        12,
-        16,
-        10
-      ],
-      "faces": {
-        "down": {
-          "uv": [
-            4,
-            12,
-            12,
-            16
-          ],
-          "texture": "#display"
         }
       }
     },

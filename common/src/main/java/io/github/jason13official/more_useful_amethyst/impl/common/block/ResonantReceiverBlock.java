@@ -3,6 +3,7 @@ package io.github.jason13official.more_useful_amethyst.impl.common.block;
 import com.mojang.serialization.MapCodec;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ReceiverMode;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.Resonance;
+import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceEffects;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -185,6 +186,11 @@ public class ResonantReceiverBlock extends Block implements ResonanceListener {
       case PULSE -> rising;
       case TOGGLE -> rising != state.getValue(POWERED);
     };
+
+    if (rising) {
+
+      ResonanceEffects.heard(level, pos, state.getValue(Resonance.FREQUENCY));
+    }
 
     if (Resonance.isTouching(level, pos, ResonantTransmitterBlock.class)) {
 

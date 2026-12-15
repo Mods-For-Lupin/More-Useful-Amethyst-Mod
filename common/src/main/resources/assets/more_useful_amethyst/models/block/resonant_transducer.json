@@ -4,7 +4,6 @@
   "textures": {
     "amethyst": "minecraft:block/amethyst_block",
     "bud_l": "minecraft:block/large_amethyst_bud",
-    "display": "more_useful_amethyst:block/resonant_display",
     "sculk": "minecraft:block/sculk",
     "tendrils": "minecraft:block/sculk_sensor_tendril_active",
     "particle": "minecraft:block/amethyst_block"
@@ -81,31 +80,6 @@
           ],
           "texture": "#sculk",
           "cullface": "down"
-        }
-      }
-    },
-    {
-      "name": "display",
-      "from": [
-        0,
-        0,
-        0
-      ],
-      "to": [
-        16,
-        4,
-        16
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            12,
-            16,
-            16
-          ],
-          "texture": "#display",
-          "cullface": "north"
         }
       }
     },

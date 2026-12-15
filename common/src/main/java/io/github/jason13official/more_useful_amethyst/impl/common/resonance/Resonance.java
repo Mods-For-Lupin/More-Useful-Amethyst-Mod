@@ -1,5 +1,7 @@
 package io.github.jason13official.more_useful_amethyst.impl.common.resonance;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
@@ -78,6 +80,32 @@ public final class Resonance {
     return lowest[0];
   }
 
+  /// emitters on `frequency` that reach `pos` at its lowest hop (what a listener at `pos` actually hears)
+  public static List<BlockPos> sources(ServerLevel level, BlockPos pos, int frequency) {
+
+    int lowest = lowestHop(level, pos, frequency);
+    List<BlockPos> found = new ArrayList<>();
+
+    if (lowest < 0) {
+
+      return found;
+    }
+
+    scan(level, pos, (state, at) -> state.getBlock() instanceof ResonanceEmitter && !at.equals(pos), (state, at) -> {
+
+      ResonanceEmitter emitter = (ResonanceEmitter) state.getBlock();
+
+      if (!emitter.isEmitting(state) || emitter.getFrequency(state) != frequency || emitter.getHop(state) != lowest || !reaches(at, pos, emitter.getRange(state))) {
+
+        return;
+      }
+
+      found.add(at.immutable());
+    });
+
+    return found;
+  }
+
   /// tell every listener within range of `pos` that a channel may have changed
   public static void broadcast(ServerLevel level, BlockPos pos) {
 
@@ -97,6 +125,11 @@ public final class Resonance {
     if (!wasEmitting && !emitter.isEmitting(state)) {
 
       return;
+    }
+
+    if (!wasEmitting) {
+
+      ResonanceEffects.burst(server, pos);
     }
 
     if (wasEmitting && emitter.isEmitting(state) && emitter.getFrequency(oldState) == emitter.getFrequency(state) && emitter.getHop(oldState) == emitter.getHop(state)) {

@@ -2,6 +2,7 @@ package io.github.jason13official.more_useful_amethyst.impl.common.block;
 
 import com.mojang.serialization.MapCodec;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.Resonance;
+import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceEffects;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceListener;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -116,6 +117,7 @@ public class ResonantChimeBlock extends FaceAttachedHorizontalDirectionalBlock i
       return;
     }
 
+    ResonanceEffects.heard(level, pos, frequency);
     level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 2.0F, Resonance.pitch(frequency));
     level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, Resonance.pitch(frequency));
   }

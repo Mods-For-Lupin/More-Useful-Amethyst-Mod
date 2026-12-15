@@ -2,6 +2,7 @@ package io.github.jason13official.more_useful_amethyst.impl.common.block;
 
 import com.mojang.serialization.MapCodec;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.Resonance;
+import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceEffects;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceEmitter;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceListener;
 import net.minecraft.core.BlockPos;
@@ -104,6 +105,11 @@ public class ResonantRepeaterBlock extends Block implements ResonanceEmitter, Re
     if (updated == state) {
 
       return;
+    }
+
+    if (relay && !state.getValue(POWERED)) {
+
+      ResonanceEffects.heard(level, pos, state.getValue(Resonance.FREQUENCY));
     }
 
     level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
