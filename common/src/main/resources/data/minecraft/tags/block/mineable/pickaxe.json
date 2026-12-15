@@ -21,6 +21,8 @@
     "more_useful_amethyst:cracked_amethyst_tiles",
     "more_useful_amethyst:chiseled_amethyst",
     "more_useful_amethyst:amethyst_pillar",
-    "more_useful_amethyst:crystal_lantern"
+    "more_useful_amethyst:crystal_lantern",
+    "more_useful_amethyst:resonant_transmitter",
+    "more_useful_amethyst:resonant_receiver"
   ]
 }

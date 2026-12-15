@@ -7,6 +7,8 @@ import io.github.jason13official.more_useful_amethyst.impl.common.block.Amethyst
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystSlabBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystStairBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystWallBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantReceiverBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantTransmitterBlock;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -48,6 +50,9 @@ public class ModBlocks {
   public static Block AMETHYST_TILE_WALL;
   public static Block CRACKED_AMETHYST_TILES;
 
+  public static Block RESONANT_TRANSMITTER;
+  public static Block RESONANT_RECEIVER;
+
   public static Block AMETHYST_LAMP;
   public static Block CRYSTAL_LANTERN;
 
@@ -84,6 +89,9 @@ public class ModBlocks {
     CHISELED_AMETHYST = building(consumer, "chiseled_amethyst", new AmethystBlock(amethyst()));
     AMETHYST_PILLAR = building(consumer, "amethyst_pillar", new AmethystPillarBlock(amethyst()));
 
+
+    RESONANT_TRANSMITTER = building(consumer, "resonant_transmitter", new ResonantTransmitterBlock(amethyst()));
+    RESONANT_RECEIVER = building(consumer, "resonant_receiver", new ResonantReceiverBlock(amethyst()));
 
     AMETHYST_LAMP = building(consumer, "amethyst_lamp", new AmethystLampBlock(Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));
     CRYSTAL_LANTERN = building(consumer, "crystal_lantern", new LanternBlock(Properties.ofFullCopy(Blocks.SOUL_LANTERN)));

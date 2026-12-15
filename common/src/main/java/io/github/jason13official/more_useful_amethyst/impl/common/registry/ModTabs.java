@@ -20,6 +20,7 @@ public class ModTabs {
         .icon(() -> new ItemStack(ModItems.AMETHYST_POWERED_RAIL))
         .displayItems((parameters, output) -> {
 
+          output.accept(ModItems.TUNING_FORK);
           output.accept(ModItems.AMETHYST_POWERED_RAIL);
           ModItems.BUILDING_BLOCK_ITEMS.forEach(output::accept);
         })

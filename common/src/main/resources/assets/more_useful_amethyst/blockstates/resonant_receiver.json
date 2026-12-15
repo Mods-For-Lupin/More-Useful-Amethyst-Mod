@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "frequency=1,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_1"
+    },
+    "frequency=1,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_1_on"
+    },
+    "frequency=2,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_2"
+    },
+    "frequency=2,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_2_on"
+    },
+    "frequency=3,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_3"
+    },
+    "frequency=3,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_3_on"
+    },
+    "frequency=4,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_4"
+    },
+    "frequency=4,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_4_on"
+    },
+    "frequency=5,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_5"
+    },
+    "frequency=5,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_5_on"
+    },
+    "frequency=6,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_6"
+    },
+    "frequency=6,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_6_on"
+    },
+    "frequency=7,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_7"
+    },
+    "frequency=7,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_7_on"
+    },
+    "frequency=8,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_8"
+    },
+    "frequency=8,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_8_on"
+    },
+    "frequency=9,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_9"
+    },
+    "frequency=9,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_9_on"
+    },
+    "frequency=10,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_10"
+    },
+    "frequency=10,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_10_on"
+    },
+    "frequency=11,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_11"
+    },
+    "frequency=11,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_11_on"
+    },
+    "frequency=12,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_12"
+    },
+    "frequency=12,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_12_on"
+    },
+    "frequency=13,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_13"
+    },
+    "frequency=13,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_13_on"
+    },
+    "frequency=14,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_14"
+    },
+    "frequency=14,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_14_on"
+    },
+    "frequency=15,powered=false": {
+      "model": "more_useful_amethyst:block/resonant_receiver_15"
+    },
+    "frequency=15,powered=true": {
+      "model": "more_useful_amethyst:block/resonant_receiver_15_on"
+    }
+  }
+}

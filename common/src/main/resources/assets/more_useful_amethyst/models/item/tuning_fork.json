@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "more_useful_amethyst:item/tuning_fork"
+  }
+}
