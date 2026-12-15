@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "more_useful_amethyst:block/resonant_oscillator"
+    },
+    "facing=east": {
+      "model": "more_useful_amethyst:block/resonant_oscillator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "more_useful_amethyst:block/resonant_oscillator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "more_useful_amethyst:block/resonant_oscillator",
+      "y": 270
+    }
+  }
+}

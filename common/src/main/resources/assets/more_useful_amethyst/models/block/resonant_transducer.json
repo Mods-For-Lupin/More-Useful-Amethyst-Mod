@@ -1,0 +1,589 @@
+{
+  "render_type": "minecraft:cutout",
+  "parent": "block/block",
+  "textures": {
+    "amethyst": "minecraft:block/amethyst_block",
+    "bud_l": "minecraft:block/large_amethyst_bud",
+    "display": "more_useful_amethyst:block/resonant_display",
+    "sculk": "minecraft:block/sculk",
+    "tendrils": "minecraft:block/sculk_sensor_tendril_active",
+    "particle": "minecraft:block/amethyst_block"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#sculk",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#sculk",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#sculk",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#sculk",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sculk"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#sculk",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "display",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#display",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "trim_nw",
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        2,
+        5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            2,
+            2
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "trim_ne",
+      "from": [
+        14,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "up": {
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "trim_sw",
+      "from": [
+        0,
+        4,
+        14
+      ],
+      "to": [
+        2,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            2,
+            16
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "trim_se",
+      "from": [
+        14,
+        4,
+        14
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            0,
+            11,
+            2,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            14,
+            11,
+            16,
+            12
+          ],
+          "texture": "#amethyst"
+        },
+        "up": {
+          "uv": [
+            14,
+            14,
+            16,
+            16
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "crystal_a",
+      "from": [
+        2.0,
+        4,
+        8
+      ],
+      "to": [
+        14.0,
+        14,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "texture": "#bud_l"
+        },
+        "south": {
+          "uv": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "texture": "#bud_l"
+        }
+      }
+    },
+    {
+      "name": "crystal_b",
+      "from": [
+        8,
+        4,
+        2.0
+      ],
+      "to": [
+        8,
+        14,
+        14.0
+      ],
+      "shade": false,
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "texture": "#bud_l"
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            16
+          ],
+          "texture": "#bud_l"
+        }
+      }
+    },
+    {
+      "name": "tendril_nw",
+      "from": [
+        -1,
+        4,
+        3
+      ],
+      "to": [
+        7,
+        12,
+        3
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          3,
+          8,
+          3
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#tendrils"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            4,
+            16
+          ],
+          "texture": "#tendrils"
+        }
+      }
+    },
+    {
+      "name": "tendril_ne",
+      "from": [
+        9,
+        4,
+        3
+      ],
+      "to": [
+        17,
+        12,
+        3
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          13,
+          8,
+          3
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            4,
+            16
+          ],
+          "texture": "#tendrils"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#tendrils"
+        }
+      }
+    },
+    {
+      "name": "tendril_se",
+      "from": [
+        9,
+        4,
+        13
+      ],
+      "to": [
+        17,
+        12,
+        13
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          13,
+          8,
+          13
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            8,
+            4,
+            16
+          ],
+          "texture": "#tendrils"
+        },
+        "south": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#tendrils"
+        }
+      }
+    },
+    {
+      "name": "tendril_sw",
+      "from": [
+        -1,
+        4,
+        13
+      ],
+      "to": [
+        7,
+        12,
+        13
+      ],
+      "rotation": {
+        "angle": -45,
+        "axis": "y",
+        "origin": [
+          3,
+          8,
+          13
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            8,
+            12,
+            16
+          ],
+          "texture": "#tendrils"
+        },
+        "south": {
+          "uv": [
+            12,
+            8,
+            4,
+            16
+          ],
+          "texture": "#tendrils"
+        }
+      }
+    }
+  ]
+}

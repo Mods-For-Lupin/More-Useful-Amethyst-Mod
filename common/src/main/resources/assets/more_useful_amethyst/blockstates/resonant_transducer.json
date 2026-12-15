@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "more_useful_amethyst:block/resonant_transducer"
+    },
+    "facing=east": {
+      "model": "more_useful_amethyst:block/resonant_transducer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "more_useful_amethyst:block/resonant_transducer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "more_useful_amethyst:block/resonant_transducer",
+      "y": 270
+    }
+  }
+}

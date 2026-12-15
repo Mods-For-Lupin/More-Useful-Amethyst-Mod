@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "more_useful_amethyst:block/resonant_pressure_plate"
+    },
+    "powered=true": {
+      "model": "more_useful_amethyst:block/resonant_pressure_plate_down"
+    }
+  }
+}

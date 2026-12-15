@@ -5,6 +5,7 @@ import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantOscillatorBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantReceiverBlock;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -35,35 +36,92 @@ public final class Resonance {
   /// redstone output of anything driven by resonance
   public static final int SIGNAL = 15;
 
+  /// repeater relay depth; sources are hop 0, each repeater adds 1. capping it ends repeater loops
+  public static final int MAX_HOP = 4;
+  public static final IntegerProperty HOP = IntegerProperty.create("hop", 0, MAX_HOP);
+
+  /// tint per frequency (pips, overlay accents): the 15 non-white dye colours
+  private static final int[] COLOURS = {
+      0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA, 0x474F52, 0x9D9D97,
+      0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21};
+
   /// true if any emitter on `frequency` reaches `pos`
   public static boolean isChannelActive(ServerLevel level, BlockPos pos, int frequency) {
 
-    boolean[] active = {false}; // ugly, ugly, UGLLYYY - BioShock
+    return lowestHop(level, pos, frequency) >= 0;
+  }
 
-    scan(level, pos, (state, at) -> state.getBlock() instanceof ResonanceEmitter, (state, at) -> {
+  /// lowest hop among emitters on `frequency` that reach `pos` (the block at `pos` excluded); -1 if none
+  public static int lowestHop(ServerLevel level, BlockPos pos, int frequency) {
 
-      if (active[0]) {
+    int[] lowest = {-1};
 
-        return;
-      }
+    scan(level, pos, (state, at) -> state.getBlock() instanceof ResonanceEmitter && !at.equals(pos), (state, at) -> {
 
       ResonanceEmitter emitter = (ResonanceEmitter) state.getBlock();
 
-      if (!emitter.isEmitting(state) || emitter.getFrequency(state) != frequency) {
+      if (!emitter.isEmitting(state) || emitter.getFrequency(state) != frequency || !reaches(at, pos, emitter.getRange(state))) {
 
         return;
       }
 
-      active[0] = reaches(at, pos, emitter.getRange(state));
+      int hop = emitter.getHop(state);
+
+      if (lowest[0] >= 0 && lowest[0] <= hop) {
+
+        return;
+      }
+
+      lowest[0] = hop;
     });
 
-    return active[0];
+    return lowest[0];
   }
 
   /// tell every listener within range of `pos` that a channel may have changed
   public static void broadcast(ServerLevel level, BlockPos pos) {
 
     scan(level, pos, (state, at) -> state.getBlock() instanceof ResonanceListener, (state, at) -> ((ResonanceListener) state.getBlock()).onResonanceChanged(level, at, state));
+  }
+
+  /// call from an emitter's `onPlace`: broadcasts if emitting, frequency or hop changed
+  public static void onEmitterPlaced(Level level, BlockPos pos, BlockState state, BlockState oldState) {
+
+    if (!(level instanceof ServerLevel server) || !(state.getBlock() instanceof ResonanceEmitter emitter)) {
+
+      return;
+    }
+
+    boolean wasEmitting = oldState.is(state.getBlock()) && emitter.isEmitting(oldState);
+
+    if (!wasEmitting && !emitter.isEmitting(state)) {
+
+      return;
+    }
+
+    if (wasEmitting && emitter.isEmitting(state) && emitter.getFrequency(oldState) == emitter.getFrequency(state) && emitter.getHop(oldState) == emitter.getHop(state)) {
+
+      return;
+    }
+
+    broadcast(server, pos);
+  }
+
+  /// call from an emitter's `onRemove` (after super): broadcasts if it was emitting
+  public static void onEmitterRemoved(Level level, BlockPos pos, BlockState state, BlockState newState) {
+
+    if (newState.is(state.getBlock()) || !(state.getBlock() instanceof ResonanceEmitter emitter) || !emitter.isEmitting(state) || !(level instanceof ServerLevel server)) {
+
+      return;
+    }
+
+    broadcast(server, pos);
+  }
+
+  /// rgb tint for a frequency
+  public static int colour(int frequency) {
+
+    return COLOURS[Math.floorMod(frequency - MIN_FREQUENCY, COLOURS.length)];
   }
 
   /// true if a block of `type` touches `pos` face-to-face
@@ -131,6 +189,11 @@ public final class Resonance {
     if (state.hasProperty(ResonantReceiverBlock.MODE)) {
 
       text.append(" · ").append(Component.translatable("message.more_useful_amethyst.mode." + state.getValue(ResonantReceiverBlock.MODE).getSerializedName()));
+    }
+
+    if (state.hasProperty(ResonantOscillatorBlock.PERIOD)) {
+
+      text.append(" · ").append(Component.translatable("message.more_useful_amethyst.period", ResonantOscillatorBlock.periodTicks(state) / 20.0F));
     }
 
     player.displayClientMessage(text, true);

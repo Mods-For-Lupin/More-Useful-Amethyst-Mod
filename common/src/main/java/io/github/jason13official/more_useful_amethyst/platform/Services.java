@@ -2,12 +2,19 @@ package io.github.jason13official.more_useful_amethyst.platform;
 
 import io.github.jason13official.more_useful_amethyst.Constants;
 import io.github.jason13official.more_useful_amethyst.platform.services.IPlatformHelper;
+import io.github.jason13official.more_useful_amethyst.platform.services.IRegistryHelper;
 import java.util.ServiceConfigurationError;
 import java.util.ServiceLoader;
 
 public class Services {
 
   public static final IPlatformHelper PLATFORM = load(IPlatformHelper.class);
+  private static IRegistryHelper registry;
+
+  public static IRegistryHelper registry() {
+    if (registry == null) registry = load((IRegistryHelper.class));
+    return registry;
+  }
 
   private static <T> T load(Class<T> clazz) {
 

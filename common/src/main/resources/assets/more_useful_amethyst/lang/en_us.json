@@ -53,5 +53,20 @@
   "message.more_useful_amethyst.range": "Range %s",
   "message.more_useful_amethyst.mode.direct": "Direct",
   "message.more_useful_amethyst.mode.pulse": "Pulse",
-  "message.more_useful_amethyst.mode.toggle": "Toggle"
+  "message.more_useful_amethyst.mode.toggle": "Toggle",
+  "block.more_useful_amethyst.resonant_repeater": "Resonant Repeater",
+  "item.more_useful_amethyst.resonant_repeater": "Resonant Repeater",
+  "block.more_useful_amethyst.resonant_transducer": "Resonant Transducer",
+  "item.more_useful_amethyst.resonant_transducer": "Resonant Transducer",
+  "block.more_useful_amethyst.resonant_oscillator": "Resonant Oscillator",
+  "item.more_useful_amethyst.resonant_oscillator": "Resonant Oscillator",
+  "block.more_useful_amethyst.resonant_chime": "Resonant Chime",
+  "item.more_useful_amethyst.resonant_chime": "Resonant Chime",
+  "block.more_useful_amethyst.resonant_lever": "Resonant Lever",
+  "item.more_useful_amethyst.resonant_lever": "Resonant Lever",
+  "block.more_useful_amethyst.resonant_button": "Resonant Button",
+  "item.more_useful_amethyst.resonant_button": "Resonant Button",
+  "block.more_useful_amethyst.resonant_pressure_plate": "Resonant Pressure Plate",
+  "item.more_useful_amethyst.resonant_pressure_plate": "Resonant Pressure Plate",
+  "message.more_useful_amethyst.period": "Period %ss"
 }

@@ -1,94 +1,19 @@
 {
   "variants": {
-    "frequency=1,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_1"
+    "facing=north": {
+      "model": "more_useful_amethyst:block/resonant_transmitter"
     },
-    "frequency=1,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_1_on"
+    "facing=east": {
+      "model": "more_useful_amethyst:block/resonant_transmitter",
+      "y": 90
     },
-    "frequency=2,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_2"
+    "facing=south": {
+      "model": "more_useful_amethyst:block/resonant_transmitter",
+      "y": 180
     },
-    "frequency=2,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_2_on"
-    },
-    "frequency=3,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_3"
-    },
-    "frequency=3,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_3_on"
-    },
-    "frequency=4,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_4"
-    },
-    "frequency=4,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_4_on"
-    },
-    "frequency=5,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_5"
-    },
-    "frequency=5,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_5_on"
-    },
-    "frequency=6,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_6"
-    },
-    "frequency=6,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_6_on"
-    },
-    "frequency=7,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_7"
-    },
-    "frequency=7,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_7_on"
-    },
-    "frequency=8,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_8"
-    },
-    "frequency=8,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_8_on"
-    },
-    "frequency=9,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_9"
-    },
-    "frequency=9,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_9_on"
-    },
-    "frequency=10,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_10"
-    },
-    "frequency=10,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_10_on"
-    },
-    "frequency=11,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_11"
-    },
-    "frequency=11,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_11_on"
-    },
-    "frequency=12,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_12"
-    },
-    "frequency=12,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_12_on"
-    },
-    "frequency=13,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_13"
-    },
-    "frequency=13,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_13_on"
-    },
-    "frequency=14,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_14"
-    },
-    "frequency=14,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_14_on"
-    },
-    "frequency=15,powered=false": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_15"
-    },
-    "frequency=15,powered=true": {
-      "model": "more_useful_amethyst:block/resonant_transmitter_15_on"
+    "facing=west": {
+      "model": "more_useful_amethyst:block/resonant_transmitter",
+      "y": 270
     }
   }
 }

@@ -1,0 +1,454 @@
+{
+  "render_type": "minecraft:cutout",
+  "parent": "block/block",
+  "textures": {
+    "amethyst": "minecraft:block/amethyst_block",
+    "base": "minecraft:block/crying_obsidian",
+    "display": "more_useful_amethyst:block/resonant_display",
+    "post": "minecraft:block/iron_block",
+    "particle": "minecraft:block/amethyst_block"
+  },
+  "elements": [
+    {
+      "name": "base",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#base",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#base",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#base",
+          "cullface": "east"
+        },
+        "west": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#base",
+          "cullface": "west"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#base"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#base",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "display",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            12,
+            16,
+            16
+          ],
+          "texture": "#display",
+          "cullface": "north"
+        }
+      }
+    },
+    {
+      "name": "stem",
+      "from": [
+        7,
+        4,
+        7
+      ],
+      "to": [
+        9,
+        6,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            10,
+            9,
+            12
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            7,
+            10,
+            9,
+            12
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            7,
+            10,
+            9,
+            12
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            7,
+            10,
+            9,
+            12
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "yoke",
+      "from": [
+        3,
+        6,
+        7
+      ],
+      "to": [
+        13,
+        8,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8,
+            13,
+            10
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            3,
+            8,
+            13,
+            10
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "texture": "#post"
+        },
+        "up": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": "#post"
+        },
+        "down": {
+          "uv": [
+            3,
+            7,
+            13,
+            9
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "tine_w",
+      "from": [
+        3,
+        8,
+        7
+      ],
+      "to": [
+        5,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            5,
+            13,
+            8
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            3,
+            5,
+            5,
+            8
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "tine_w_crystal",
+      "from": [
+        3,
+        11,
+        7
+      ],
+      "to": [
+        5,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            13,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            3,
+            0,
+            5,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "up": {
+          "uv": [
+            3,
+            7,
+            5,
+            9
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "tine_e",
+      "from": [
+        11,
+        8,
+        7
+      ],
+      "to": [
+        13,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            5,
+            5,
+            8
+          ],
+          "texture": "#post"
+        },
+        "south": {
+          "uv": [
+            11,
+            5,
+            13,
+            8
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            7,
+            5,
+            9,
+            8
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "tine_e_crystal",
+      "from": [
+        11,
+        11,
+        7
+      ],
+      "to": [
+        13,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            5,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            11,
+            0,
+            13,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            7,
+            0,
+            9,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            7,
+            0,
+            9,
+            5
+          ],
+          "texture": "#amethyst"
+        },
+        "up": {
+          "uv": [
+            11,
+            7,
+            13,
+            9
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    }
+  ]
+}

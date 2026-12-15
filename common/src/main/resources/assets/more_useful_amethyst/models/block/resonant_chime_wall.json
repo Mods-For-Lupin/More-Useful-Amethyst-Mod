@@ -1,0 +1,606 @@
+{
+  "render_type": "minecraft:cutout",
+  "parent": "block/block",
+  "textures": {
+    "amethyst": "minecraft:block/amethyst_block",
+    "base": "minecraft:block/crying_obsidian",
+    "chain": "minecraft:block/chain",
+    "display": "more_useful_amethyst:block/resonant_display",
+    "post": "minecraft:block/iron_block",
+    "particle": "minecraft:block/amethyst_block"
+  },
+  "elements": [
+    {
+      "name": "plate",
+      "from": [
+        3,
+        4,
+        14
+      ],
+      "to": [
+        13,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ],
+          "texture": "#base"
+        },
+        "south": {
+          "uv": [
+            3,
+            2,
+            13,
+            12
+          ],
+          "texture": "#base",
+          "cullface": "south"
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            2,
+            12
+          ],
+          "texture": "#base"
+        },
+        "west": {
+          "uv": [
+            14,
+            2,
+            16,
+            12
+          ],
+          "texture": "#base"
+        },
+        "up": {
+          "uv": [
+            3,
+            14,
+            13,
+            16
+          ],
+          "texture": "#base"
+        },
+        "down": {
+          "uv": [
+            3,
+            0,
+            13,
+            2
+          ],
+          "texture": "#base"
+        }
+      }
+    },
+    {
+      "name": "display",
+      "from": [
+        4,
+        5,
+        14
+      ],
+      "to": [
+        12,
+        9,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            12,
+            12,
+            16
+          ],
+          "texture": "#display"
+        }
+      }
+    },
+    {
+      "name": "arm",
+      "from": [
+        7,
+        12,
+        2
+      ],
+      "to": [
+        9,
+        14,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            2,
+            9,
+            4
+          ],
+          "texture": "#post"
+        },
+        "east": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#post"
+        },
+        "west": {
+          "uv": [
+            2,
+            2,
+            14,
+            4
+          ],
+          "texture": "#post"
+        },
+        "up": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#post"
+        },
+        "down": {
+          "uv": [
+            7,
+            2,
+            9,
+            14
+          ],
+          "texture": "#post"
+        }
+      }
+    },
+    {
+      "name": "bar_n_chain_a",
+      "from": [
+        6.5,
+        10,
+        4
+      ],
+      "to": [
+        9.5,
+        12,
+        4
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11.0,
+          4
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            0,
+            2
+          ],
+          "texture": "#chain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            2
+          ],
+          "texture": "#chain"
+        }
+      }
+    },
+    {
+      "name": "bar_n_chain_b",
+      "from": [
+        8,
+        10,
+        2.5
+      ],
+      "to": [
+        8,
+        12,
+        5.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11.0,
+          4
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "west": {
+          "uv": [
+            6,
+            0,
+            3,
+            2
+          ],
+          "texture": "#chain"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            6,
+            2
+          ],
+          "texture": "#chain"
+        }
+      }
+    },
+    {
+      "name": "bar_n",
+      "from": [
+        7,
+        6,
+        3
+      ],
+      "to": [
+        9,
+        10,
+        5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            9,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            9,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            11,
+            6,
+            13,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            3,
+            6,
+            5,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "down": {
+          "uv": [
+            7,
+            11,
+            9,
+            13
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "bar_m_chain_a",
+      "from": [
+        6.5,
+        10,
+        7
+      ],
+      "to": [
+        9.5,
+        12,
+        7
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11.0,
+          7
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            0,
+            2
+          ],
+          "texture": "#chain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            2
+          ],
+          "texture": "#chain"
+        }
+      }
+    },
+    {
+      "name": "bar_m_chain_b",
+      "from": [
+        8,
+        10,
+        5.5
+      ],
+      "to": [
+        8,
+        12,
+        8.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11.0,
+          7
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "west": {
+          "uv": [
+            6,
+            0,
+            3,
+            2
+          ],
+          "texture": "#chain"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            6,
+            2
+          ],
+          "texture": "#chain"
+        }
+      }
+    },
+    {
+      "name": "bar_m",
+      "from": [
+        7,
+        5,
+        6
+      ],
+      "to": [
+        9,
+        10,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            9,
+            11
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            9,
+            11
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            8,
+            6,
+            10,
+            11
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            6,
+            6,
+            8,
+            11
+          ],
+          "texture": "#amethyst"
+        },
+        "down": {
+          "uv": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    },
+    {
+      "name": "bar_s_chain_a",
+      "from": [
+        6.5,
+        10,
+        10
+      ],
+      "to": [
+        9.5,
+        12,
+        10
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11.0,
+          10
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            0,
+            0,
+            2
+          ],
+          "texture": "#chain"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            3,
+            2
+          ],
+          "texture": "#chain"
+        }
+      }
+    },
+    {
+      "name": "bar_s_chain_b",
+      "from": [
+        8,
+        10,
+        8.5
+      ],
+      "to": [
+        8,
+        12,
+        11.5
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          11.0,
+          10
+        ],
+        "axis": "y",
+        "angle": 45
+      },
+      "shade": false,
+      "faces": {
+        "west": {
+          "uv": [
+            6,
+            0,
+            3,
+            2
+          ],
+          "texture": "#chain"
+        },
+        "east": {
+          "uv": [
+            3,
+            0,
+            6,
+            2
+          ],
+          "texture": "#chain"
+        }
+      }
+    },
+    {
+      "name": "bar_s",
+      "from": [
+        7,
+        6,
+        9
+      ],
+      "to": [
+        9,
+        10,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            6,
+            9,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "south": {
+          "uv": [
+            7,
+            6,
+            9,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "east": {
+          "uv": [
+            5,
+            6,
+            7,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "west": {
+          "uv": [
+            9,
+            6,
+            11,
+            10
+          ],
+          "texture": "#amethyst"
+        },
+        "down": {
+          "uv": [
+            7,
+            5,
+            9,
+            7
+          ],
+          "texture": "#amethyst"
+        }
+      }
+    }
+  ]
+}

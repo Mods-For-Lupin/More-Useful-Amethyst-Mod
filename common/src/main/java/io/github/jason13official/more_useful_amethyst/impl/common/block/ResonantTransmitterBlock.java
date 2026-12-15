@@ -4,27 +4,38 @@ import com.mojang.serialization.MapCodec;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.Resonance;
 import io.github.jason13official.more_useful_amethyst.impl.common.resonance.ResonanceEmitter;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /// redstone from any side -> emits its frequency
 public class ResonantTransmitterBlock extends Block implements ResonanceEmitter {
 
   public static final MapCodec<ResonantTransmitterBlock> CODEC = simpleCodec(ResonantTransmitterBlock::new);
+
   public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
+
+  private static final VoxelShape SHAPE = ResonantDevice.shape(1.0, 16.0);
 
   public ResonantTransmitterBlock(Properties properties) {
     super(properties);
 
-    registerDefaultState(stateDefinition.any().setValue(Resonance.FREQUENCY, Resonance.MIN_FREQUENCY).setValue(POWERED, false));
+    registerDefaultState(stateDefinition.any()
+        .setValue(ResonantDevice.FACING, Direction.NORTH)
+        .setValue(Resonance.FREQUENCY, Resonance.MIN_FREQUENCY)
+        .setValue(POWERED, false));
   }
 
   @Override
@@ -36,13 +47,31 @@ public class ResonantTransmitterBlock extends Block implements ResonanceEmitter 
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 
-    builder.add(Resonance.FREQUENCY, POWERED);
+    builder.add(ResonantDevice.FACING, Resonance.FREQUENCY, POWERED);
   }
 
   @Override
   public BlockState getStateForPlacement(BlockPlaceContext context) {
 
-    return defaultBlockState().setValue(POWERED, shouldEmit(context.getLevel(), context.getClickedPos()));
+    return ResonantDevice.facePlayer(defaultBlockState(), context).setValue(POWERED, shouldEmit(context.getLevel(), context.getClickedPos()));
+  }
+
+  @Override
+  protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+
+    return SHAPE;
+  }
+
+  @Override
+  protected BlockState rotate(BlockState state, Rotation rotation) {
+
+    return ResonantDevice.rotate(state, rotation);
+  }
+
+  @Override
+  protected BlockState mirror(BlockState state, Mirror mirror) {
+
+    return ResonantDevice.mirror(state, mirror);
   }
 
   @Override
@@ -73,37 +102,14 @@ public class ResonantTransmitterBlock extends Block implements ResonanceEmitter 
   @Override
   protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
 
-    if (!(level instanceof ServerLevel server)) {
-
-      return;
-    }
-
-    boolean wasEmitting = oldState.is(this) && isEmitting(oldState);
-
-    if (!wasEmitting && !isEmitting(state)) {
-
-      return;
-    }
-
-    if (wasEmitting && isEmitting(state) && getFrequency(oldState) == getFrequency(state)) {
-
-      return;
-    }
-
-    Resonance.broadcast(server, pos);
+    Resonance.onEmitterPlaced(level, pos, state, oldState);
   }
 
   @Override
   protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 
     super.onRemove(state, level, pos, newState, isMoving);
-
-    if (newState.is(this) || !isEmitting(state) || !(level instanceof ServerLevel server)) {
-
-      return;
-    }
-
-    Resonance.broadcast(server, pos);
+    Resonance.onEmitterRemoved(level, pos, state, newState);
   }
 
   @Override

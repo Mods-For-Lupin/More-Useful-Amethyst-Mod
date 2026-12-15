@@ -14,22 +14,28 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /// frequency -> redstone 15 on all sides
 public class ResonantReceiverBlock extends Block implements ResonanceListener {
 
   public static final MapCodec<ResonantReceiverBlock> CODEC = simpleCodec(ResonantReceiverBlock::new);
+
   public static final EnumProperty<ReceiverMode> MODE = EnumProperty.create("mode", ReceiverMode.class);
   /// channel state seen at the last update (input)
   public static final BooleanProperty RESONATING = BooleanProperty.create("resonating");
@@ -40,11 +46,13 @@ public class ResonantReceiverBlock extends Block implements ResonanceListener {
   public static final int PULSE_TICKS = 4;
   /// delay between a channel change and the receiver reacting
   public static final int RESPONSE_TICKS = 1;
+  private static final VoxelShape SHAPE = ResonantDevice.shape(1.0, 15.0);
 
   public ResonantReceiverBlock(Properties properties) {
     super(properties);
     
     registerDefaultState(stateDefinition.any()
+        .setValue(ResonantDevice.FACING, Direction.NORTH)
         .setValue(Resonance.FREQUENCY, Resonance.MIN_FREQUENCY)
         .setValue(MODE, ReceiverMode.DIRECT)
         .setValue(RESONATING, false)
@@ -60,7 +68,31 @@ public class ResonantReceiverBlock extends Block implements ResonanceListener {
   @Override
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 
-    builder.add(Resonance.FREQUENCY, MODE, RESONATING, POWERED);
+    builder.add(ResonantDevice.FACING, Resonance.FREQUENCY, MODE, RESONATING, POWERED);
+  }
+
+  @Override
+  public BlockState getStateForPlacement(BlockPlaceContext context) {
+
+    return ResonantDevice.facePlayer(defaultBlockState(), context);
+  }
+
+  @Override
+  protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+
+    return SHAPE;
+  }
+
+  @Override
+  protected BlockState rotate(BlockState state, Rotation rotation) {
+
+    return ResonantDevice.rotate(state, rotation);
+  }
+
+  @Override
+  protected BlockState mirror(BlockState state, Mirror mirror) {
+
+    return ResonantDevice.mirror(state, mirror);
   }
 
   // region redstone

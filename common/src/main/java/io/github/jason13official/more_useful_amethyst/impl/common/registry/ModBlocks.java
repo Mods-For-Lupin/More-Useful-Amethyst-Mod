@@ -7,7 +7,14 @@ import io.github.jason13official.more_useful_amethyst.impl.common.block.Amethyst
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystSlabBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystStairBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.AmethystWallBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantButtonBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantChimeBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantLeverBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantOscillatorBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantPressurePlateBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantReceiverBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantRepeaterBlock;
+import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantTransducerBlock;
 import io.github.jason13official.more_useful_amethyst.impl.common.block.ResonantTransmitterBlock;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -52,6 +59,13 @@ public class ModBlocks {
 
   public static Block RESONANT_TRANSMITTER;
   public static Block RESONANT_RECEIVER;
+  public static Block RESONANT_REPEATER;
+  public static Block RESONANT_TRANSDUCER;
+  public static Block RESONANT_OSCILLATOR;
+  public static Block RESONANT_CHIME;
+  public static Block RESONANT_LEVER;
+  public static Block RESONANT_BUTTON;
+  public static Block RESONANT_PRESSURE_PLATE;
 
   public static Block AMETHYST_LAMP;
   public static Block CRYSTAL_LANTERN;
@@ -90,8 +104,15 @@ public class ModBlocks {
     AMETHYST_PILLAR = building(consumer, "amethyst_pillar", new AmethystPillarBlock(amethyst()));
 
 
-    RESONANT_TRANSMITTER = building(consumer, "resonant_transmitter", new ResonantTransmitterBlock(amethyst()));
-    RESONANT_RECEIVER = building(consumer, "resonant_receiver", new ResonantReceiverBlock(amethyst()));
+    RESONANT_TRANSMITTER = building(consumer, "resonant_transmitter", new ResonantTransmitterBlock(device()));
+    RESONANT_RECEIVER = building(consumer, "resonant_receiver", new ResonantReceiverBlock(device()));
+    RESONANT_REPEATER = building(consumer, "resonant_repeater", new ResonantRepeaterBlock(device()));
+    RESONANT_TRANSDUCER = building(consumer, "resonant_transducer", new ResonantTransducerBlock(device()));
+    RESONANT_OSCILLATOR = building(consumer, "resonant_oscillator", new ResonantOscillatorBlock(device()));
+    RESONANT_CHIME = building(consumer, "resonant_chime", new ResonantChimeBlock(device()));
+    RESONANT_LEVER = building(consumer, "resonant_lever", new ResonantLeverBlock(Properties.ofFullCopy(Blocks.LEVER).sound(SoundType.AMETHYST)));
+    RESONANT_BUTTON = building(consumer, "resonant_button", new ResonantButtonBlock(Properties.ofFullCopy(Blocks.STONE_BUTTON).sound(SoundType.AMETHYST)));
+    RESONANT_PRESSURE_PLATE = building(consumer, "resonant_pressure_plate", new ResonantPressurePlateBlock(Properties.ofFullCopy(Blocks.STONE_PRESSURE_PLATE).mapColor(MapColor.COLOR_PURPLE).sound(SoundType.AMETHYST)));
 
     AMETHYST_LAMP = building(consumer, "amethyst_lamp", new AmethystLampBlock(Properties.ofFullCopy(Blocks.REDSTONE_LAMP)));
     CRYSTAL_LANTERN = building(consumer, "crystal_lantern", new LanternBlock(Properties.ofFullCopy(Blocks.SOUL_LANTERN)));
@@ -101,6 +122,12 @@ public class ModBlocks {
   private static Properties amethyst() {
 
     return Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops();
+  }
+
+  /// resonant devices: amethyst, but shaped (not a full cube)
+  private static Properties device() {
+
+    return amethyst().noOcclusion();
   }
 
   /// same as vanilla `Blocks.legacyStair`

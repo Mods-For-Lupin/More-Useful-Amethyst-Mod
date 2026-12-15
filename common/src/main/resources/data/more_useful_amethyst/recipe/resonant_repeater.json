@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "more_useful_amethyst:resonant_transmitter"
+    },
+    {
+      "item": "more_useful_amethyst:resonant_receiver"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "more_useful_amethyst:resonant_repeater"
+  }
+}

@@ -23,6 +23,12 @@
     "more_useful_amethyst:amethyst_pillar",
     "more_useful_amethyst:crystal_lantern",
     "more_useful_amethyst:resonant_transmitter",
-    "more_useful_amethyst:resonant_receiver"
+    "more_useful_amethyst:resonant_receiver",
+    "more_useful_amethyst:resonant_repeater",
+    "more_useful_amethyst:resonant_transducer",
+    "more_useful_amethyst:resonant_oscillator",
+    "more_useful_amethyst:resonant_chime",
+    "more_useful_amethyst:resonant_button",
+    "more_useful_amethyst:resonant_pressure_plate"
   ]
 }
